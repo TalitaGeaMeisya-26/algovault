@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <rect width="400" height="220" fill="#071426"/>
+  <path d="M30 140C90 70 150 150 210 80C270 20 320 120 370 64V176H30V140Z" fill="url(#aurG)"/>
+  <path d="M30 140C90 70 150 150 210 80C270 20 320 120 370 64" stroke="#35D6E8" stroke-width="2.5"/>
+  <circle cx="80" cy="40" r="1.5" fill="#FFFFFF"/>
+  <circle cx="310" cy="36" r="2" fill="#FFFFFF"/>
+  <circle cx="195" cy="30" r="1.5" fill="#35D6E8"/>
+  <defs><linearGradient id="aurG" x1="200" y1="40" x2="200" y2="176" gradientUnits="userSpaceOnUse"><stop stop-color="#35D6E8" stop-opacity="0.55"/><stop offset="1" stop-color="#071426" stop-opacity="0"/></linearGradient></defs>
+</svg>

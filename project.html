@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HELIOS-GEO MONITOR | Website Proyek Analisis Aktivitas Matahari &amp; Geomagnetik</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .kpi-card span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--text-white);
+      margin-bottom: 4px;
+    }
+    .kpi-card small {
+      color: var(--accent-cyan);
+      font-size: 0.8rem;
+    }
+    .chart-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <header class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand">
+        <span class="nav-brand-icon"><i class="bi bi-activity"></i></span>
+        <span>
+          HELIOS-GEO MONITOR
+          <small>PROJECT ANALYSIS PORTAL</small>
+        </span>
+      </a>
+      <a href="index.html" class="btn btn-outline btn-sm">
+        <i class="bi bi-arrow-left"></i> Kembali ke Profil Kelompok
+      </a>
+    </div>
+  </header>
+
+  <main style="padding-top: 112px; padding-bottom: 72px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="bi bi-broadcast"></i> INTERACTIVE SOLAR &amp; GEOMAGNETIC LAB</span>
+        <h1 class="section-title">Analisis Aktivitas Matahari &amp; Dampaknya terhadap Geomagnetik Bumi</h1>
+        <p class="section-subtitle">
+          Eksplorasi perbandingan deret waktu fluks sinar-X <em>Solar Flare</em>, kecepatan <em>CME</em>, dan indeks badai geomagnetik <strong>Kp</strong> pada tiga skenario observasi cuaca antariksa.
+        </p>
+      </div>
+
+      <!-- Event Selector -->
+      <div class="filter-bar">
+        <div class="filter-pills">
+          <button type="button" class="filter-btn active" data-event="extreme">Studi Kasus 1: Badai Ekstrem G5 (Mei 2024)</button>
+          <button type="button" class="filter-btn" data-event="moderate">Studi Kasus 2: Badai Kuat G3 (Maret 2024)</button>
+          <button type="button" class="filter-btn" data-event="quiet">Studi Kasus 3: Periode Tenang Matahari</button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="dashboard-grid">
+        <div class="kpi-card">
+          <span>PUNCAK SOLAR FLARE</span>
+          <strong id="kpi-flare">X5.8</strong>
+          <small id="kpi-flare-sub">Active Region AR3664</small>
+        </div>
+        <div class="kpi-card">
+          <span>KECEPATAN CME</span>
+          <strong id="kpi-cme">1,450 km/s</strong>
+          <small id="kpi-cme-sub">Full Halo CME (Earth-Directed)</small>
+        </div>
+        <div class="kpi-card">
+          <span>PUNCAK INDEKS Kp</span>
+          <strong id="kpi-kp">Kp 9.0 (G5)</strong>
+          <small id="kpi-kp-sub">Extreme Geomagnetic Storm</small>
+        </div>
+        <div class="kpi-card">
+          <span>JEDA WAKTU (TIME LAG)</span>
+          <strong id="kpi-lag">+29 Jam</strong>
+          <small id="kpi-lag-sub">IMF Bz min: -38.4 nT</small>
+        </div>
+      </div>
+
+      <!-- Interactive Chart.js Panel -->
+      <div class="chart-panel">
+        <h3 style="font-family: var(--font-display); color: #fff; margin-bottom: 6px;" id="chart-heading">
+          Grafik Korelasi Solar X-Ray Flux (W/m²) vs Indeks Geomagnetik Kp
+        </h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;" id="chart-desc">
+          Terlihat lonjakan fluks sinar-X kelas X pada t = 0 jam yang diikuti oleh peningkatan drastis indeks Kp mencapai skala 9 setelah awan plasma CME tiba di magnetosfer Bumi.
+        </p>
+        <div style="height: 350px;">
+          <canvas id="solarKpChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Interactive CME Transit Time Simulator -->
+      <div class="calc-grid">
+        <div class="info-card">
+          <div class="info-card-header">
+            <div class="info-icon"><i class="bi bi-speedometer2"></i></div>
+            <h3>Simulator Waktu Tempuh CME (Matahari → Bumi)</h3>
+          </div>
+          <p style="margin-bottom: 16px;">
+            Geser kecepatan lontaran massa korona (<em>CME speed</em>) untuk memperkirakan durasi perjalanan plasma melintasi jarak 1 AU (~149,6 juta km) menuju magnetosfer Bumi.
+          </p>
+          <label for="cme-speed-range" style="display: flex; justify-content: space-between; font-family: var(--font-mono); color: var(--accent-cyan); margin-bottom: 8px;">
+            <span>Kecepatan CME:</span>
+            <span id="cme-speed-val">950 km/s</span>
+          </label>
+          <input type="range" id="cme-speed-range" min="350" max="2200" step="25" value="950" style="width: 100%; accent-color: #35D6E8;">
+        </div>
+
+        <div class="info-card" style="display: flex; flex-direction: column; justify-content: center;">
+          <span class="section-tag" style="align-self: flex-start;">HASIL ESTIMASI PROPAGASI</span>
+          <h3 style="font-size: 1.8rem; color: var(--accent-cyan); font-family: var(--font-mono); margin: 8px 0;" id="cme-eta-hours">
+            ~43.7 Jam (1.82 Hari)
+          </h3>
+          <p id="cme-eta-note">
+            Kategori CME Cepat: Berpotensi memicu badai geomagnetik tingkat G2–G4 apabila membawa komponen medan magnet antarplanet (IMF Bz) berarah selatan.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const EVENTS = {
+      extreme: {
+        flare: "X5.8",
+        flareSub: "Active Region AR3664",
+        cme: "1,450 km/s",
+        cmeSub: "Full Halo CME (Earth-Directed)",
+        kp: "Kp 9.0 (G5)",
+        kpSub: "Extreme Geomagnetic Storm",
+        lag: "+29 Jam",
+        lagSub: "IMF Bz min: -38.4 nT",
+        desc: "Terlihat lonjakan fluks sinar-X kelas X pada t = 0 jam yang diikuti oleh peningkatan drastis indeks Kp mencapai skala 9 setelah awan plasma CME tiba di magnetosfer Bumi.",
+        labels: ["-12j", "-6j", "0j (Flare)", "+6j", "+12j", "+18j", "+24j", "+30j (CME)", "+36j", "+42j", "+48j"],
+        kpSeries: [2.3, 2.7, 3.0, 3.3, 4.0, 4.7, 6.3, 8.7, 9.0, 7.7, 5.3],
+        fluxSeries: [1.2, 1.5, 9.6, 5.4, 3.1, 2.4, 4.8, 3.9, 2.5, 1.9, 1.6]
+      },
+      moderate: {
+        flare: "M7.4",
+        flareSub: "Active Region AR3615",
+        cme: "840 km/s",
+        cmeSub: "Partial Halo CME",
+        kp: "Kp 7.0 (G3)",
+        kpSub: "Strong Geomagnetic Storm",
+        lag: "+42 Jam",
+        lagSub: "IMF Bz min: -16.2 nT",
+        desc: "Erupsi flare kelas M menengah disertai CME berkecepatan 840 km/s memicu badai geomagnetik kuat (G3) sekitar 42 jam setelah kejadian di korona.",
+        labels: ["-12j", "-6j", "0j (Flare)", "+6j", "+12j", "+18j", "+24j", "+30j", "+36j", "+42j (CME)", "+48j"],
+        kpSeries: [1.7, 2.0, 2.3, 2.3, 2.7, 3.0, 3.7, 4.7, 6.0, 7.0, 5.0],
+        fluxSeries: [0.9, 1.1, 6.8, 3.2, 1.8, 1.5, 1.4, 1.6, 1.3, 1.2, 1.0]
+      },
+      quiet: {
+        flare: "B4.2",
+        flareSub: "Tidak Ada Erupsi Signifikan",
+        cme: "360 km/s",
+        cmeSub: "Aliran Angin Matahari Lambat",
+        kp: "Kp 2.0 (G0)",
+        kpSub: "Quiet Geomagnetic Condition",
+        lag: "Tidak Ada Badai",
+        lagSub: "IMF Bz stabil: +1.8 nT",
+        desc: "Pada kondisi aktivitas Matahari tenang tanpa lontaran CME yang mengarah ke Bumi, indeks Kp bertahan di bawah angka 3 (kondisi magnetosfer stabil).",
+        labels: ["-12j", "-6j", "0j", "+6j", "+12j", "+18j", "+24j", "+30j", "+36j", "+42j", "+48j"],
+        kpSeries: [1.3, 1.7, 2.0, 1.7, 1.3, 1.0, 1.7, 2.0, 1.7, 1.3, 1.3],
+        fluxSeries: [0.4, 0.5, 0.6, 0.5, 0.4, 0.4, 0.5, 0.5, 0.4, 0.4, 0.4]
+      }
+    };
+
+    const ctx = document.getElementById("solarKpChart").getContext("2d");
+    const solarKpChart = new Chart(ctx, {
+      data: {
+        labels: EVENTS.extreme.labels,
+        datasets: [
+          {
+            type: "bar",
+            label: "Indeks Geomagnetik Kp (0–9)",
+            data: EVENTS.extreme.kpSeries,
+            backgroundColor: "rgba(53, 214, 232, 0.65)",
+            borderColor: "#35D6E8",
+            borderWidth: 1,
+            borderRadius: 6,
+            yAxisID: "y"
+          },
+          {
+            type: "line",
+            label: "Indeks Relatif Solar X-Ray Flux",
+            data: EVENTS.extreme.fluxSeries,
+            borderColor: "#287BFF",
+            backgroundColor: "rgba(40, 123, 255, 0.2)",
+            borderWidth: 3,
+            tension: 0.35,
+            pointRadius: 4,
+            pointBackgroundColor: "#FFFFFF",
+            yAxisID: "y1"
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: "#E8EDF5" } }
+        },
+        scales: {
+          x: { ticks: { color: "#93A8C9" }, grid: { color: "rgba(255,255,255,0.06)" } },
+          y: {
+            min: 0,
+            max: 9,
+            title: { display: true, text: "Kp Index", color: "#35D6E8" },
+            ticks: { color: "#35D6E8" },
+            grid: { color: "rgba(255,255,255,0.06)" }
+          },
+          y1: {
+            position: "right",
+            min: 0,
+            max: 10,
+            title: { display: true, text: "Solar Flux Index", color: "#82B6FF" },
+            ticks: { color: "#82B6FF" },
+            grid: { drawOnChartArea: false }
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll("[data-event]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-event]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const ev = EVENTS[btn.dataset.event];
+        document.getElementById("kpi-flare").textContent = ev.flare;
+        document.getElementById("kpi-flare-sub").textContent = ev.flareSub;
+        document.getElementById("kpi-cme").textContent = ev.cme;
+        document.getElementById("kpi-cme-sub").textContent = ev.cmeSub;
+        document.getElementById("kpi-kp").textContent = ev.kp;
+        document.getElementById("kpi-kp-sub").textContent = ev.kpSub;
+        document.getElementById("kpi-lag").textContent = ev.lag;
+        document.getElementById("kpi-lag-sub").textContent = ev.lagSub;
+        document.getElementById("chart-desc").textContent = ev.desc;
+
+        solarKpChart.data.labels = ev.labels;
+        solarKpChart.data.datasets[0].data = ev.kpSeries;
+        solarKpChart.data.datasets[1].data = ev.fluxSeries;
+        solarKpChart.update();
+      });
+    });
+
+    // CME Transit Calculator
+    const slider = document.getElementById("cme-speed-range");
+    slider.addEventListener("input", () => {
+      const v = Number(slider.value);
+      document.getElementById("cme-speed-val").textContent = `${v} km/s`;
+      const distanceKm = 149597870; // 1 AU
+      const hours = distanceKm / v / 3600;
+      const days = hours / 24;
+      document.getElementById("cme-eta-hours").textContent = `~${hours.toFixed(1)} Jam (${days.toFixed(2)} Hari)`;
+
+      let note = "Kategori CME Lambat: Dampak geomagnetik umumnya ringan (G0–G1) kecuali disertai kompresi angin Matahari tinggi.";
+      if (v >= 1200) {
+        note = "Kategori CME Sangat Cepat (Extreme): Berpotensi memicu badai geomagnetik kuat hingga ekstrem (G3–G5) dalam waktu kurang dari 35 jam.";
+      } else if (v >= 750) {
+        note = "Kategori CME Cepat: Berpotensi memicu badai geomagnetik tingkat G2–G4 apabila membawa komponen IMF Bz berarah selatan.";
+      }
+      document.getElementById("cme-eta-note").textContent = note;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" fill="none">
+  <rect width="800" height="460" rx="18" fill="#071426"/>
+  <rect x="16" y="16" width="768" height="428" rx="14" fill="#0B1930" stroke="#287BFF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Top Window Bar -->
+  <rect x="16" y="16" width="768" height="40" rx="14" fill="#09162B"/>
+  <circle cx="40" cy="36" r="5" fill="#FF5F56"/>
+  <circle cx="58" cy="36" r="5" fill="#FFBD2E"/>
+  <circle cx="76" cy="36" r="5" fill="#27C93F"/>
+  <rect x="180" y="25" width="440" height="22" rx="6" fill="#071426" stroke="#35D6E8" stroke-opacity="0.25"/>
+  <text x="400" y="39" text-anchor="middle" fill="#8EA4C8" font-family="monospace" font-size="11">helios-geo-analysis.github.io — Solar &amp; Geomagnetic Dashboard</text>
+
+  <!-- Left Telemetry Panel: Sun & CME -->
+  <rect x="34" y="72" width="240" height="220" rx="12" fill="#071426" stroke="#35D6E8" stroke-opacity="0.25"/>
+  <text x="50" y="96" fill="#35D6E8" font-family="sans-serif" font-size="11" font-weight="bold" letter-spacing="1">SOLAR DISK &amp; CME FLUX</text>
+  <circle cx="154" cy="176" r="52" fill="url(#sunCore)"/>
+  <circle cx="154" cy="176" r="66" stroke="#35D6E8" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M196 144C224 128 242 152 226 184" stroke="#35D6E8" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="142" cy="166" r="5" fill="#071426" fill-opacity="0.7"/>
+  <circle cx="166" cy="184" r="4" fill="#071426" fill-opacity="0.7"/>
+  <text x="50" y="274" fill="#E8EDF5" font-family="monospace" font-size="11">Flare: X1.8 | CME: 1,140 km/s</text>
+
+  <!-- Right Chart Panel: Time Series Correlation -->
+  <rect x="290" y="72" width="476" height="220" rx="12" fill="#071426" stroke="#287BFF" stroke-opacity="0.3"/>
+  <text x="310" y="96" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="bold">KORELASI SOLAR X-RAY FLUX VS INDEKS GEOMAGNETIK (Kp)</text>
+  <!-- Grid lines -->
+  <line x1="310" y1="130" x2="744" y2="130" stroke="#1B3156" stroke-dasharray="3 3"/>
+  <line x1="310" y1="170" x2="744" y2="170" stroke="#1B3156" stroke-dasharray="3 3"/>
+  <line x1="310" y1="210" x2="744" y2="210" stroke="#1B3156" stroke-dasharray="3 3"/>
+  <line x1="310" y1="250" x2="744" y2="250" stroke="#264373"/>
+  <!-- Kp Bars -->
+  <rect x="325" y="220" width="22" height="30" rx="3" fill="#287BFF" fill-opacity="0.7"/>
+  <rect x="365" y="210" width="22" height="40" rx="3" fill="#287BFF" fill-opacity="0.75"/>
+  <rect x="405" y="195" width="22" height="55" rx="3" fill="#287BFF" fill-opacity="0.8"/>
+  <rect x="445" y="160" width="22" height="90" rx="3" fill="#35D6E8" fill-opacity="0.85"/>
+  <rect x="485" y="122" width="22" height="128" rx="3" fill="#35D6E8"/>
+  <rect x="525" y="135" width="22" height="115" rx="3" fill="#35D6E8" fill-opacity="0.9"/>
+  <rect x="565" y="168" width="22" height="82" rx="3" fill="#287BFF" fill-opacity="0.85"/>
+  <rect x="605" y="192" width="22" height="58" rx="3" fill="#287BFF" fill-opacity="0.75"/>
+  <rect x="645" y="205" width="22" height="45" rx="3" fill="#287BFF" fill-opacity="0.7"/>
+  <rect x="685" y="218" width="22" height="32" rx="3" fill="#287BFF" fill-opacity="0.65"/>
+  <!-- Solar Flux Curve -->
+  <path d="M336 226 L376 218 L416 184 L456 118 L496 142 L536 172 L576 196 L616 208 L656 218 L696 226" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+  <circle cx="456" cy="118" r="5" fill="#35D6E8" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="468" y="116" fill="#35D6E8" font-family="monospace" font-size="10">Peak Flare (t0)</text>
+  <text x="514" y="126" fill="#E8EDF5" font-family="monospace" font-size="10">Kp = 8 (G4 Storm, +34h)</text>
+
+  <!-- Bottom KPI Cards -->
+  <rect x="34" y="308" width="232" height="116" rx="12" fill="#071426" stroke="#287BFF" stroke-opacity="0.25"/>
+  <text x="52" y="334" fill="#8EA4C8" font-family="sans-serif" font-size="11">SUNSPOT NUMBER (SSN)</text>
+  <text x="52" y="374" fill="#FFFFFF" font-family="monospace" font-size="30" font-weight="bold">164.2</text>
+  <text x="52" y="402" fill="#35D6E8" font-family="sans-serif" font-size="11">Siklus Matahari ke-25 • Aktif</text>
+
+  <rect x="284" y="308" width="232" height="116" rx="12" fill="#071426" stroke="#287BFF" stroke-opacity="0.25"/>
+  <text x="302" y="334" fill="#8EA4C8" font-family="sans-serif" font-size="11">KECEPATAN ANGIN MATAHARI</text>
+  <text x="302" y="374" fill="#35D6E8" font-family="monospace" font-size="30" font-weight="bold">685 km/s</text>
+  <text x="302" y="402" fill="#E8EDF5" font-family="sans-serif" font-size="11">Bz IMF: -14.6 nT (Southward)</text>
+
+  <rect x="534" y="308" width="232" height="116" rx="12" fill="#071426" stroke="#35D6E8" stroke-opacity="0.35"/>
+  <text x="552" y="334" fill="#8EA4C8" font-family="sans-serif" font-size="11">STATUS GEOMAGNETIK</text>
+  <text x="552" y="374" fill="#FFFFFF" font-family="monospace" font-size="30" font-weight="bold">Kp 7.3 (G3)</text>
+  <text x="552" y="402" fill="#35D6E8" font-family="sans-serif" font-size="11">Dst Index: -168 nT • Storm</text>
+
+  <defs>
+    <radialGradient id="sunCore" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(142 164) scale(64)">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#35D6E8"/>
+      <stop offset="1" stop-color="#287BFF"/>
+    </radialGradient>
+  </defs>
+</svg>

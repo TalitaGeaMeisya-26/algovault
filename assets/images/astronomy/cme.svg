@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <rect width="400" height="220" fill="#071426"/>
+  <circle cx="96" cy="110" r="44" fill="#287BFF" fill-opacity="0.45" stroke="#35D6E8" stroke-width="2"/>
+  <path d="M140 70C205 34 275 56 290 110C275 164 205 186 140 150C172 132 172 88 140 70Z" fill="url(#cmeG)"/>
+  <circle cx="336" cy="110" r="14" fill="#35D6E8"/>
+  <path d="M314 84C302 98 302 122 314 136" stroke="#FFFFFF" stroke-width="2"/>
+  <defs><linearGradient id="cmeG" x1="140" y1="110" x2="290" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#35D6E8" stop-opacity="0.8"/><stop offset="1" stop-color="#287BFF" stop-opacity="0.1"/></linearGradient></defs>
+</svg>

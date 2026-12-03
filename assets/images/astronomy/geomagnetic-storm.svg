@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <rect width="400" height="220" fill="#071426"/>
+  <circle cx="200" cy="110" r="34" fill="#0E2549" stroke="#35D6E8" stroke-width="2"/>
+  <circle cx="200" cy="110" r="54" stroke="#35D6E8" stroke-width="2.5" stroke-dasharray="8 4"/>
+  <circle cx="200" cy="110" r="76" stroke="#287BFF" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M46 110H116M284 110H354" stroke="#35D6E8" stroke-width="2"/>
+  <text x="200" y="204" text-anchor="middle" fill="#35D6E8" font-family="monospace" font-size="11">RING CURRENT &amp; DST DEPRESSION</text>
+</svg>

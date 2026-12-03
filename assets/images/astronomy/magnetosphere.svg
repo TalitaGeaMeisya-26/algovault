@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+  <rect width="400" height="220" fill="#071426"/>
+  <path d="M138 34C76 66 76 154 138 186" stroke="#35D6E8" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M170 46C106 76 106 144 170 174C234 188 310 176 364 164" stroke="#287BFF" stroke-width="2"/>
+  <path d="M170 174C234 188 310 176 364 164" stroke="#287BFF" stroke-width="2"/>
+  <path d="M170 46C234 32 310 44 364 56" stroke="#287BFF" stroke-width="2"/>
+  <circle cx="186" cy="110" r="20" fill="#287BFF" stroke="#35D6E8" stroke-width="2"/>
+  <ellipse cx="186" cy="110" rx="42" ry="26" stroke="#35D6E8" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="200" y="204" text-anchor="middle" fill="#8EA4C8" font-family="monospace" font-size="11">BOW SHOCK &amp; MAGNETOTAIL</text>
+</svg>
